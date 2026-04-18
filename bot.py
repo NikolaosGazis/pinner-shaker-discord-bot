@@ -4,6 +4,7 @@ import discord
 from discord.ext import commands
 from dotenv import load_dotenv
 
+
 ### Functions ###
 async def get_pin_count(ctx): #! Async helps with awaiting for the API call to Discord.
     # Ctx: Context of the Commands given.
@@ -11,6 +12,7 @@ async def get_pin_count(ctx): #! Async helps with awaiting for the API call to D
     count = len(pinned)
     noun = "message" if count == 1 else "messages" # Grammar.
     await ctx.send(f"This channel has {count} pinned {noun}, with {250-count} available.")
+
 
 ### Core ###
 def main():
@@ -30,6 +32,7 @@ def main():
         await get_pin_count(ctx)
     
     bot.run(os.getenv("DISCORD_TOKEN"))
+
 
 ### Execute the Program ###
 if __name__ == "__main__":
