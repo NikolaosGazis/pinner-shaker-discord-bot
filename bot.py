@@ -81,9 +81,8 @@ if __name__ == "__main__":
     main()
 
 
-r"""
+"""
 ~ Notes ~
-• Activate .venv -> .\.venv\Scripts\Activate.ps1
 • Needs a .env beside this module holding DISCORD_TOKEN.
 • message_content is a privileged intent, enable it for the application in the Discord Developer Portal too.
 """
