@@ -1,6 +1,5 @@
-### Libraries/Packages ###
+### Imports ###
 import os
-import sys
 import discord
 from discord.ext import commands
 from dotenv import load_dotenv
@@ -11,7 +10,7 @@ PIN_LIMIT = 250 # Discord's updated hard cap for pinned messages per channel.
 COOLDOWN = 5 # Prevent spamming.
 
 
-### Functions/Methods ###
+### Logic ###
 async def get_pin_count(ctx): #! Async helps with awaiting for the API call to Discord.
     # ctx: Context of the Command, which includes information about the channel.
 
