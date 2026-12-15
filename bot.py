@@ -11,7 +11,7 @@ COOLDOWN = 5 # Prevent spamming.
 
 
 ### Logic ###
-async def get_pin_count(ctx): #! Async helps with awaiting for the API call to Discord.
+async def get_pin_count(ctx):
     # ctx: Context of the Command, which includes information about the channel.
 
     count = 0
@@ -26,10 +26,10 @@ def pin_count_message(count: int) -> str: # Return the message which will be pri
     remaining_pins = PIN_LIMIT - count
 
     if remaining_pins > 0:
-        return f"There are currently {count} pinned {noun} in this channel. You can pin {remaining_pins} more."
+        return f"[INFO] There are currently {count} pinned {noun} in this channel. You can pin {remaining_pins} more."
     else:
-        return (f"There are currently {count} pinned {noun} in this channel. "
-                f"You have reached the pin limit of {PIN_LIMIT}.")
+        return (f"[INFO] There are currently {count} pinned {noun} in this channel."
+                f"[WARNING] You have reached the pin limit of {PIN_LIMIT}.")
 
 
 ### Core ###
@@ -38,7 +38,7 @@ def main():
 
     token = os.getenv("DISCORD_TOKEN") # Get the bot token from the environment variables.
     if not token:
-        raise ValueError("DISCORD_TOKEN not found in environment variables.")
+        raise ValueError("[ERROR] DISCORD_TOKEN not found in environment variables.")
 
     intents = discord.Intents.default() # Create a new Intents object with default settings.
     intents.message_content = True # Enable the message content intent.
@@ -50,15 +50,23 @@ def main():
         print(f"[SYSTEM] Logged in as {bot.user}")
 
 
-    @bot.command(name="pins")
+    @bot.event
+    async def setup_hook(): # Registers the slash Commands with Discord once, before the gateway connects.
+        synced = await bot.tree.sync() # What earns the Supports Commands badge on the bot's profile card.
+        print(f"[SYSTEM] Synced {len(synced)} slash commands.")
+
+
+    @bot.hybrid_command(name="pins", description="Count the pinned messages in this channel.")
     @commands.cooldown(1, COOLDOWN, commands.BucketType.channel)
     async def pins(ctx):
+        await ctx.defer() # Discord drops a slash Command that is not answered within 3 seconds.
+
         try:
             count = await get_pin_count(ctx)
         except discord.Forbidden:
-            await ctx.send("I don't have permission to view pinned messages in this channel.")
+            await ctx.send("[BOT] I don't have permission to view pinned messages in this channel.")
         except discord.HTTPException as e:
-            await ctx.send(f"An error occurred while fetching pinned messages: {e}")
+            await ctx.send(f"[BOT] An error occurred while fetching pinned messages: {e}")
         else:
             await ctx.send(pin_count_message(count))
 
@@ -83,5 +91,4 @@ if __name__ == "__main__":
 """
 ~ Notes ~
 • Needs a .env beside this module holding DISCORD_TOKEN.
-• message_content is a privileged intent, enable it for the application in the Discord Developer Portal too.
 """
