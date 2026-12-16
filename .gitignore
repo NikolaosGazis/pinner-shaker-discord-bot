@@ -6,3 +6,6 @@ __pycache__/
 .venv/
 CLAUDE.md
 venv/
+
+## VS Code Settings ##
+.vscode/
