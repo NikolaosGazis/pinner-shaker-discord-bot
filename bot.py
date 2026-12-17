@@ -24,15 +24,8 @@ async def get_pin_authors(channel):
     return authors
 
 
-def top_pinners_text(authors: Counter) -> str: # Render the busiest authors as "Name (N pinned)", most pins first.
-    entries = [f"{name} ({count} pinned)\n" for name, count in authors.most_common(TOP_PINNERS)]
-
-    if len(entries) == 1:
-        return entries[0]
-
-    head = ", ".join(entries[:-1]) # Everything but the last gets comma separated.
-
-    return f"{head} and {entries[-1]}"
+def top_pinners_text(authors: Counter) -> str: # Render the busiest authors one per line, most pins first.
+    return "\n".join(f"• {name} ({count} pinned)" for name, count in authors.most_common(TOP_PINNERS))
 
 
 async def get_category_authors(ctx, category): # Tally every readable Channel of the Category into one Counter.
@@ -64,11 +57,11 @@ def category_pins_message(category, authors: Counter, scanned: int, skipped: int
     message = f"There are currently {count} pinned {noun} across {scanned} {channel_noun} in {category.name}."
 
     if authors:
-        message += f" The following users have the most pinned messages in this category: \n{top_pinners_text(authors)}."
+        message += f"\n\nThe following users have the most pinned messages in this category:\n{top_pinners_text(authors)}"
 
     if skipped:
         skipped_noun = "channel" if skipped == 1 else "channels"
-        message += f" [WARNING] Skipped {skipped} {skipped_noun} I cannot read."
+        message += f"\n\n[WARNING] Skipped {skipped} {skipped_noun} I cannot read."
 
     return message
 
@@ -81,11 +74,11 @@ def pin_count_message(authors: Counter) -> str: # Return the message which will 
     if remaining_pins > 0:
         message = f"There are currently {count} pinned {noun} in this channel. You can pin {remaining_pins} more."
     else:
-        message = (f"There are currently {count} pinned {noun} in this channel."
+        message = (f"There are currently {count} pinned {noun} in this channel.\n"
                    f"[WARNING] You have reached the pin limit of {PIN_LIMIT}.")
 
     if authors: # An empty Channel has nobody to name.
-        message += f" The following users have the most pinned messages in this channel: {top_pinners_text(authors)}."
+        message += f"\n\nThe following users have the most pinned messages in this channel:\n{top_pinners_text(authors)}"
 
     return message
 
@@ -101,7 +94,9 @@ def main():
     intents = discord.Intents.default() # Create a new Intents object with default settings.
     intents.message_content = True # Enable the message content intent.
 
-    bot = commands.Bot(command_prefix="!", intents=intents, allowed_mentions=discord.AllowedMentions.none())
+    activity = discord.Activity(type=discord.ActivityType.watching, name="watching pins")
+    bot = commands.Bot(command_prefix="!", intents=intents, activity=activity,
+                       allowed_mentions=discord.AllowedMentions.none())
 
     @bot.event
     async def on_ready():
