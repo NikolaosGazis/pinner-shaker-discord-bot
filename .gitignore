@@ -1,11 +1,24 @@
+## Python ##
+__pycache__/
+*.py[cod]
+
+## Virtual Environment ##
+venv/
+.venv/
+
+## Environment Variables ##
 .env
+
+## Misc ##
 link.txt
 tempCodeRunnerFile.py
-__pycache__/
-*.pyc
-.venv/
-CLAUDE.md
-venv/
 
 ## VS Code Settings ##
 .vscode/
+
+## OS Files ##
+Thumbs.db
+[Dd]esktop.ini
+
+## AI Agents ##
+CLAUDE.md

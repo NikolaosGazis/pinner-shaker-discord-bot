@@ -1,7 +1,7 @@
 # Pinner Shaker Discord Bot
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red?style=flat)](LICENSE)
 
 A Discord bot that counts the pinned messages in a channel, shows how many pins are left before Discord's limit of 250, and names the people whose messages are pinned the most.
 
@@ -57,4 +57,4 @@ python bot.py
 ```
 
 ## License
-This repository is licensed under the [MIT License](https://github.com/NikolaosGazis/pinner-shaker-discord-bot?tab=MIT-1-ov-file).
+This repository is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).
