@@ -1,24 +1,48 @@
 ## Python ##
 __pycache__/
-*.py[cod]
+*.py[codz]
+*$py.class
+tempCodeRunnerFile.py
 
 ## Virtual Environment ##
 venv/
 .venv/
+env/
+ENV/
+
+## Tests And Linters ##
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
 
 ## Environment Variables ##
 .env
+.env.*
+!.env.example
+
+## Logs ##
+*.log
 
 ## Misc ##
 link.txt
-tempCodeRunnerFile.py
 
 ## VS Code Settings ##
 .vscode/
 
 ## OS Files ##
 Thumbs.db
+ehthumbs.db
+*.lnk
+$RECYCLE.BIN/
 [Dd]esktop.ini
+.DS_Store
+._*
+*~
+.directory
+.Trash-*
 
 ## AI Agents ##
 CLAUDE.md

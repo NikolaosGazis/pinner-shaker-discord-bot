@@ -19,13 +19,13 @@ async def get_pin_authors(channel):
 
     authors = Counter()
     async for message in channel.pins(limit=PIN_LIMIT): # Iterates through the pinned messages.
-        authors[message.author.display_name] += 1 # Who wrote the pinned message, not who pinned it.
+        authors[message.author] += 1 # Who wrote the pinned message, not who pinned it.
 
     return authors
 
 
 def top_pinners_text(authors: Counter) -> str: # Render the busiest authors one per line, most pins first.
-    return "\n".join(f"• {name} ({count} pinned)" for name, count in authors.most_common(TOP_PINNERS))
+    return "\n".join(f"• {author.display_name} ({count} pinned)" for author, count in authors.most_common(TOP_PINNERS))
 
 
 async def get_category_authors(ctx, category): # Tally every readable Channel of the Category into one Counter.
@@ -94,7 +94,7 @@ def main():
     intents = discord.Intents.default() # Create a new Intents object with default settings.
     intents.message_content = True # Enable the message content intent.
 
-    activity = discord.Activity(type=discord.ActivityType.watching, name="watching pins")
+    activity = discord.Activity(type=discord.ActivityType.watching, name="pins") # Discord puts the word Watching in front.
     bot = commands.Bot(command_prefix="!", intents=intents, activity=activity,
                        allowed_mentions=discord.AllowedMentions.none())
 
